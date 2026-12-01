@@ -15,11 +15,22 @@
         creates: /usr/local/bin/helm
       environment:
         DESIRED_VERSION: "v3.21.0"
+
     - name: Add a repository
       kubernetes.core.helm_repository:
         name: prometheus-community
         repo_url: https://prometheus-community.github.io/helm-charts
+
     - name:
       kubernetes.core.helm_repository:
         name: grafana-comunity
         repo_url: https://grafana.github.io/helm-charts
+
+    - name: Deploy latest version of Node exproter chart inside monitoring namespace with values
+      kubernetes.core.helm:
+        name: node-exporter
+        chart_ref: prometheus-community/prometheus-node-exporter
+        release_namespace: monitoring
+        create_namespace: true
+        update_repo_cache: true
+        kubeconfig: /home/ubuntu/.kube/config
