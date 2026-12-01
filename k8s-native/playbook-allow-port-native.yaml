@@ -1,5 +1,5 @@
 - name: activate ufw
-  hosts: masters,workers
+  hosts: masters_jakarta,workers_jakarta
   become: yes
 
   tasks:
@@ -15,7 +15,7 @@
         proto: udp
 
 - name: allow port
-  hosts: workers
+  hosts: workers_jakarta
   become: yes
 
   tasks:
@@ -31,7 +31,7 @@
         proto: tcp
 
 - name: allow port2
-  hosts: masters
+  hosts: masters_jakarta
   become: yes
 
   tasks:
@@ -52,7 +52,7 @@
         proto: tcp
 
 - name: allow port for plg stack so jakarta cluster can scrape data from bandung cluster
-  hosts: masters,workers
+  hosts: masters_jakarta,workers_jakarta
   become: yes
   tasks:
     - name: port for cluster jakarta
@@ -61,7 +61,7 @@
         rule: allow
         proto: tcp
 - name: allow port for plg stack so bandung cluster could be sracaped by jakarta cluster
-  host: masters-bandung,workers-bandung
+  hosts: masters-bandung,workers-bandung
   become: yes
   tasks:
     - name: port for cluster bandung
@@ -75,7 +75,7 @@
         rule: allow
         proto: tcp
 - name: daemon-reload
-  hosts: masters,workers
+  hosts: masters_jakarta,workers_jakarta
   become: yes
 
   tasks:
@@ -84,7 +84,7 @@
         daemon_reload: true
 
 - name: enable ufw
-  hosts: masters,workers
+  hosts: masters_jakarta,workers_jakarta
   become: true
 
   tasks:
