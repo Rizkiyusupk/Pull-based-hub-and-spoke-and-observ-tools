@@ -60,6 +60,10 @@
         port: 31100
         rule: allow
         proto: tcp
+- name: allow port for plg stack so bandung cluster could be sracaped by jakarta cluster
+  host: masters-bandung,workers-bandung
+  become: yes
+  tasks:
     - name: port for cluster bandung
       community.general.ufw:
         port: 9100
