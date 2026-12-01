@@ -26,7 +26,7 @@
         name: grafana-comunity
         repo_url: https://grafana.github.io/helm-charts
 
-    - name: Deploy latest version of Node exproter chart inside monitoring namespace with values
+    - name: Deploy latest version of Node exproter chart inside monitoring namespace
       kubernetes.core.helm:
         name: node-exporter
         chart_ref: prometheus-community/prometheus-node-exporter
@@ -43,3 +43,17 @@
           service:
             type: NodePort
             nodePort: 30080
+    - name: Deploy latest version of promtail chart inside monitoring namespace with values
+      kubernetes.core.helm:
+        name: promtail
+        chart_ref: grafana/promtail
+        chart_version: "6.17.1"
+        release_namespace: monitoring
+        update_repo_cache: true
+        kubeconfig: /home/ubuntu/.kube/config
+        values:
+          config:
+            clients:
+              - url: http://10.10.10.143:31100/loki/api/v1/push
+                external_labels:
+                  cluster: bandung
