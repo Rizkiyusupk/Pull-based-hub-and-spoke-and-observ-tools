@@ -31,7 +31,6 @@
         name: node-exporter
         chart_ref: prometheus-community/prometheus-node-exporter
         release_namespace: monitoring
-        create_namespace: true
         update_repo_cache: true
         kubeconfig: /home/ubuntu/.kube/config
     - name: Deploy latest version of kube-state metrcis chart inside monitoring namespace with values
@@ -39,6 +38,8 @@
         name: kube-state-metrics
         chart_ref: prometheus-community/kube-state-metrics
         release_namespace: monitoring
-        create_namespace: true
-        update_repo_cache: true
         kubeconfig: /home/ubuntu/.kube/config
+        values:
+          service:
+            type: NodePort
+            nodePort: 30080
