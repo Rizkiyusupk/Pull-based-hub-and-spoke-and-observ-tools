@@ -6,7 +6,7 @@ header:
   teaser: /assets/images/pullbased-hub&spoke-observ/1.jpg
 categories: [DevOps, Clouds,linux,Linux,Server,iac,infrastructure]
 ---
-![asdjbasd](/assets/images/pullbased-hub&spoke-observ/12.jpg)
+![asdjbasd](/asset/1.jpg)
 
 ### Overview
 
@@ -24,7 +24,7 @@ ada satu hal saya hanya akan menggunakan satu plg stack untuk memonitoring dua c
 | **Worker 2-Cluster-Bandung**| 2 cores | 2GB  | 10GB    | 1 Adapters   ( Static Ip )          |
 | **Jenkins**                 | 7 cores | 7GB  | 240GB   |                Wlan                 |
 
-![asdainf](/assets/images/pullbased-hub&spoke-observ/12.png)
+![asdainf](/asset/12.png)
 
 ### Structure Folder
 
