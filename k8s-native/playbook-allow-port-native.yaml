@@ -50,6 +50,26 @@
         port: 2379:2380
         rule: allow
         proto: tcp
+
+- name: allow port for plg stack so jakarta cluster can scrape data from bandung cluster
+  hosts: masters,workers
+  become: yes
+  tasks:
+    - name: port for cluster jakarta
+      community.general.ufw:
+        port: 31100
+        rule: allow
+        proto: tcp
+    - name: port for cluster bandung
+      community.general.ufw:
+        port: 9100
+        rule: allow
+        proto: tcp
+    - name: port for cluster bandung 2
+      community.general.ufw:
+        port: 30080
+        rule: allow
+        proto: tcp
 - name: daemon-reload
   hosts: masters,workers
   become: yes
