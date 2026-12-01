@@ -34,3 +34,11 @@
         create_namespace: true
         update_repo_cache: true
         kubeconfig: /home/ubuntu/.kube/config
+    - name: Deploy latest version of kube-state metrcis chart inside monitoring namespace with values
+      kubernetes.core.helm:
+        name: kube-state-metrics
+        chart_ref: prometheus-community/kube-state-metrics
+        release_namespace: monitoring
+        create_namespace: true
+        update_repo_cache: true
+        kubeconfig: /home/ubuntu/.kube/config
