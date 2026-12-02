@@ -27,3 +27,20 @@
         release_namespace: monitoring
         update_repo_cache: true
         kubeconfig: /home/ubuntu/.kube/config
+        values:
+          prometheus:
+            prometheusSpec:
+              additionalScrapeConfigs:
+                - job_name: bandung-node-exporter
+                  static_configs:
+                    - targets:
+                        [
+                          "10.10.10.242:9100",
+                          "10.10.10.90:9100",
+                          "10.10.10.138:9100",
+                        ]
+                      labels: { cluster: bandung }
+                - job_name: bandung-kube-state-metrics
+                  static_configs:
+                    - targets: ["10.10.10.242:30080"]
+                      labels: { cluster: bandung }
