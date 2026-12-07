@@ -1,5 +1,5 @@
 - name: install observ tools
-  hosts: masters
+  hosts: masters_
   become: yes
 
   tasks:
