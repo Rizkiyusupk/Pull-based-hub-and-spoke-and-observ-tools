@@ -34,7 +34,7 @@
                 - job_name: bandung-node-exporter
                   static_configs:
                     - targets:
-                        ### all node ip on cluster bandung
+                        ### semua ip node cluster bandung
                         [
                           "10.10.10.242:9100",
                           "10.10.10.90:9100",
