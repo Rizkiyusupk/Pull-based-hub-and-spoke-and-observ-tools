@@ -24,7 +24,7 @@ ada satu hal saya hanya akan menggunakan satu plg stack untuk memonitoring dua c
 | **Worker 2-Cluster-Bandung**| 2 cores | 2GB  | 10GB    | 1 Adapters   ( Static Ip )          |
 | **Jenkins**                 | 7 cores | 7GB  | 240GB   |                Wlan                 |
 
-![asdainf](/asset/12.png)
+![asdainf](/assets/images/pullbased-hub&spoke-observ/12.png)
 
 ### Structure Folder
 
@@ -50,6 +50,7 @@ k8s/
 ├── playbook-ip-native.yaml
 ├── playbook-join-native.yaml
 ├── playbook-kubernetes-native.yaml
+├── playbook-install-agent-bandung.yaml
 ├── playbook-pkg-native.yaml
 ├── playbook-swap-native.yaml
 ├── playbook-config-native.yaml
@@ -74,7 +75,7 @@ cluster-side/
 - **Terraform** : v1.15.8
 - **OS Laptop 1** : Windows 11 Pro
 - **OS WSL2 Subsystem** : Ubuntu 24.04 LTS
-- **OS Ubuntu VM (K8s Nodes)** : 24.04 LTS
+- **OS Ubuntu VM (K8s Nodes)** : 22.04 LTS
 - **OS Ubuntu Jenkins Node (Bare Metal)** : 25.04
 - **Kubernetes** : 1.28
 - **Containerd** : 2.2.4
@@ -85,6 +86,7 @@ cluster-side/
 - **KVM** : 8.2.2
 - **QEMU** : 8.2.2
 - **Libvirt** : 10.0.0
+- **Helm** : v3.21
 - **Network** : Flannel
 - **ArgoCD** : v3.5.x
 - **GitLab** : SaaS
@@ -113,14 +115,11 @@ saya hanya mendapatkan oom dari pods :(
 
 ### prerequisites
 Sebelum masuk ke setup project saya harap beberapa kondisi dibawah ini terpenuhi
-- **K8S**      : Kubernetes sudah harus terinstall di kedua cluster
 - **LAPTOP 2** : Laptop sudah harus terinstall jenkins (Berperan sebagai Ci) dan Terrform
 - **WSL**      : Di wsll yang berjalan di laptop 1 sudah terinstall KVM/QEMU
-- **CLUSTER**  : 2 (Jakarta dan Bandung)
-- **NODE**     : 6 Node (masing-masing 3 node untuk setiap cluster)
-- **ARGOCD**   : Argocd sudah terinstall di cluster jakarta
-- **ARGOCD**   : Jakarta sudah menjadi hub dan Bandung sudah menjadi spoke
-oke untuk bagian setup k8s,terraform,java bisa baca project awal kvm [disini](https://rizkiyusupk.github.io/devops/kubernetes/linux/server/iac/infrastructure/kvm/) lalu untuk setup cluster jadi 2 baca bagian manifest bandung scale cluster [disini](https://rizkiyusupk.github.io/case-studies/scale-nodes/),dan untuk bagian installasi argocd baca [disini](https://rizkiyusupk.github.io/devops/clouds/linux/server/iac/infrastructure/pull-based1/) lalu untuk bagian mengubah jakarta menjadi hub dan bandung menjadi spoke ada [disini](https://rizkiyusupk.github.io/case-studies/Hub_and_spoke/),oke jadi dasarnya sudah ada semua 
+
+untuk dua kondisi ini bisa baca [disini](/https://rizkiyusupk.github.io/devops/kubernetes/linux/server/iac/infrastructure/kvm/),baca bagian setup jenkins dan terraform,lalu baca bagian installasi KVM/QEMU,sisanya karena ini project saya bangun dari awal karene btuh scale up jadinya saya mulai dari awal,tapi dua kondisi diatas
+memang harus sudah terpenuhi
 
 ### Catatan Kompatibilitas
 Dites pada: VM Ubuntu 22.04 (jammy, dari image cloud) dan node Jenkins Ubuntu 25.04.
@@ -130,5 +129,3 @@ disesuaikan hanya yang bergantung pada codename rilis:
 - Docker: pastikan `download.docker.com` sudah punya suite untuk rilis tersebut.
 - Terraform: ganti URL image di `prep-vm.tf`.
 
-
-### Setup
