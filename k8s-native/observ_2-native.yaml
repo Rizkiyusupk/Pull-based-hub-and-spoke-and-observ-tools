@@ -32,6 +32,10 @@
                   index:
                     prefix: loki_index_
                     period: 24h
+          gateway:
+            service:
+              type: NodePort
+              nodePort: 31100
           singleBinary:
             replicas: 1
             persistence:
