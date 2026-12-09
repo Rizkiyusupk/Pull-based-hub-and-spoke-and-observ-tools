@@ -59,4 +59,5 @@
           config:
             clients:
               - url: http://loki:3100/loki/api/v1/push
-                labels: { cluster: jakarta }
+                external_labels:
+                  cluster: jakarta
