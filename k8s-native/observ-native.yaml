@@ -39,5 +39,5 @@
                       labels: { cluster: bandung }
                 - job_name: bandung-kube-state-metrics
                   static_configs:
-                    - targets: ["10.10.10.242:30080"]
+                    - targets: ["ip-master:30080"]
                       labels: { cluster: bandung }
