@@ -28,7 +28,7 @@
         port: 9093 ###m this is my port for alert manager               1   11 dashboard change it if you have your own port
         rule: allow
         proto: tcp
-    - name: port for cluster bandung
+    - name: port for cluster jakarta so firewall allow data to go through
       community.general.ufw:
         port: 9100
         rule: allow
