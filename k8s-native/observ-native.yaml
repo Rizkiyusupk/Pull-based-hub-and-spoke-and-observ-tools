@@ -35,11 +35,7 @@
                   static_configs:
                     - targets:
                         ### semua ip node cluster bandung
-                        [
-                          "10.10.10.242:9100",
-                          "10.10.10.90:9100",
-                          "10.10.10.138:9100",
-                        ]
+                        ["ip-master:9100", "ip-worker:9100", "ip-worker2:9100"]
                       labels: { cluster: bandung }
                 - job_name: bandung-kube-state-metrics
                   static_configs:
